@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd0dd">
+<title>Maeve’s Sound Castle</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="castle.css">
+<link rel="stylesheet" href="trips.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="speaker" viewBox="0 0 32 32">
+      <path fill="currentColor" stroke="none" d="M3 12Q3 10 5 10H9L15 5Q18 3 18 6V26Q18 29 15 27L9 22H5Q3 22 3 20Z"/>
+      <path d="M22 11Q26 16 22 21M26 6Q34 16 26 26"/>
+    </symbol>
+    <symbol id="silent" viewBox="0 0 32 32">
+      <path fill="currentColor" stroke="none" d="M3 12Q3 10 5 10H9L15 5Q18 3 18 6V26Q18 29 15 27L9 22H5Q3 22 3 20Z"/>
+      <path d="M23 12L30 20M30 12L23 20"/>
+    </symbol>
+    <symbol id="people" viewBox="0 0 32 32">
+      <circle cx="12" cy="9" r="5"/><path d="M3 26V24A9 8 0 0 1 21 24V26Z"/>
+      <circle cx="24.5" cy="14" r="3.4"/><path d="M23 20Q29 19 30 26H25"/>
+    </symbol>
+    <symbol id="home" viewBox="0 0 32 32">
+      <path d="M3 15L14 5Q16 3 18 5L29 15M6 13V25Q6 28 9 28H13V19H19V28H23Q26 28 26 25V13"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 32 32"><path stroke-width="5" d="M5 16H26M17 6L27 16L17 26"/></symbol>
+    <symbol id="play" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M5 5C5 1 8 0 11 2L29 13Q33 16 29 19L11 30C8 32 5 31 5 27Z"/></symbol>
+    <symbol id="close" viewBox="0 0 32 32"><path d="M7 7L25 25M25 7L7 25"/></symbol>
+    <symbol id="check" viewBox="0 0 32 32"><path stroke-width="4.5" d="M4 16L12 24L28 7"/></symbol>
+    <symbol id="wand" viewBox="0 0 32 32"><path d="M14 18L4 28M8 6V10M6 8H10M24 21V27M21 24H27"/><path fill="currentColor" stroke-width="2" d="M20 3L23 8L29 9L25 13L26 19L20 16L15 19L16 13L12 9L18 8Z"/></symbol>
+    <symbol id="heart" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 29C13 27 1 19 1 11A8 8 0 0 1 16 7A8 8 0 0 1 31 11C31 19 19 27 16 29Z"/><path stroke="white" stroke-width="2.5" opacity=".8" d="M6 11Q6 7 10 7"/></symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0Z"/></symbol>
+  </defs>
+</svg>
+<div id="app" data-scene="home">
+  <div class="garden" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true"></div>
+  <div id="world">
+    <button type="button" id="princess" class="friend" aria-label="Say hello to the princess">
+      <span class="actor"><span class="body"></span><span class="glint"></span></span>
+    </button>
+    <button type="button" id="mimi" class="friend" aria-label="Say hello to Mimi the mummy">
+      <span class="actor"><span class="body"></span><span id="hat"></span></span>
+    </button>
+    <main id="stage"></main>
+  </div>
+  <div id="toolbar">
+    <button class="pearl round" type="button" id="homeBtn" aria-label="Back home" title="Back home" hidden><svg class="icon"><use href="#home"/></svg></button>
+    <button class="pearl" type="button" id="grown" aria-label="Grown-ups"><svg aria-hidden="true" class="icon"><use href="#people"/></svg>Grown-ups</button>
+    <button class="pearl round" type="button" id="sound" aria-label="Mute sound" title="Mute sound"><svg class="icon"><use href="#speaker"/></svg></button>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+  <div id="magic" aria-hidden="true"></div>
+  <div id="announcer" class="sr" role="status" aria-live="polite"></div>
+</div>
+<dialog id="parents" aria-labelledby="guide-title">
+  <div class="guide">
+    <button class="round pearl" id="closeGuide" type="button" aria-label="Close grown-ups guide"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="guide-title">Play together</h2>
+    <div id="modes" class="tabs" role="group" aria-label="Game">
+      <button data-mode="course" type="button">Lessons</button>
+      <button data-mode="letters" type="button">Letters</button>
+      <button data-mode="words" type="button">Little words</button>
+      <button data-mode="hats" type="button">Silly hats</button>
+    </div>
+    <div id="lessonSettings" hidden>
+      <div class="picker">
+        <button type="button" class="pearl round" id="earlier" aria-label="Previous lesson">‹</button>
+        <select id="lessonNumber" aria-label="Choose a lesson"></select>
+        <button type="button" class="pearl round" id="later" aria-label="Next lesson">›</button>
+      </div>
+      <p id="lessonOverview"></p>
+      <p class="fine">Read the short prompts aloud. Maeve can say the sounds, point or act them out. Press Space for the next turn, or ← to go back. Use “Again soon” to bring a sound back for practice.</p>
+      <details>
+        <summary>How to play</summary>
+        <p>Start at 1 for m and s, or 10 for short printed words. The 100 mini-lessons follow the sound order in your parent guide. These are original activities with shared reading. You can read as much of each story as she needs.</p>
+        <p>First she listens. Let her copy the slow word in one breath and then say it fast. Next she tries print. Stretch sounds marked ●, keep ▶ sounds short, and skip tiny letters. A bar means a long vowel. Two letters over a single mark go together.</p>
+        <p>When she’s being silly, trade jobs. Ask her to catch your mistake. Try it together and then give her another turn. Each heart means you played together. Stop whenever you like.</p>
+        <label class="voice"><input type="checkbox" id="longStar"> Hold the star longer on dots</label>
+      </details>
+      <details id="recordBox">
+        <summary>Add your own sounds and words</summary>
+        <p class="fine">Choose a word or scroll to Sounds. Record the slow version in one breath with no gaps. Record the fast one as you’d say it normally. The microphone runs only while recording, for up to six seconds. Clips stay in this browser.</p>
+        <select id="recordSelect" aria-label="Word to record"></select>
+        <div id="recordControls"></div>
+        <p class="fine" role="status" id="recordInfo"></p>
+      </details>
+    </div>
+    <div id="readingSettings">
+      <p id="readTip"></p>
+      <fieldset>
+        <legend>Choose up to three</legend>
+        <p class="fine">Click again to remove one. A fourth replaces the first.</p>
+        <div id="spellings"></div>
+      </fieldset>
+      <p id="sequence" aria-live="polite"></p>
+      <details>
+        <summary>How the marks work</summary>
+        <p>Hold a sound over a dot (●). Say a sound over a little arrow (▶) quickly, like the t in sat. A bar means a long vowel, like ē in mē. Skip tiny letters. Two letters over one mark go together.</p>
+        <p>Follow the star from left to right. Keep the sounds touching, then say the word at normal speed. For sat, try “ssssaaaat … sat!” Keep that last t short.</p>
+        <p>If she’s being silly, try “Mimi thinks that says sock! Can you teach her?” Take a turn together and stop whenever you like.</p>
+        <label class="voice"><input type="checkbox" id="slowGuide"> Slow guide (3 seconds on each dot)</label>
+      </details>
+    </div>
+    <div id="hatSettings" hidden>
+    <p>Maeve can point, hum, or just watch. You can be her hands. One silly hat is a whole game if she’s done.</p>
+    <fieldset>
+      <legend>Pick a sound to hear it</legend>
+      <div id="categories">
+        <button data-group="abc" type="button">A–Z</button>
+        <button data-group="extra" type="button">Letter variants</button>
+        <button data-group="teams" type="button">Sound patterns</button>
+      </div>
+      <div id="lessons"></div>
+    </fieldset>
+    <p id="tip"></p>
+    <details><summary>How to play together</summary>
+    <p>Tap a picture or use <kbd>←</kbd> <kbd>→</kbd> for her pick. Press <kbd>Space</kbd> to move on or let the princess show the answer. Tap Mimi to hear the prompt again.</p>
+    <p>If she’s feeling silly, play along. Put a sock on your head and let <em>her</em> teach you. Say the word slowly together. Listening counts too.</p>
+    <p>Start with one letter she likes. Try m, s, and f first, or follow her curiosity. A heart means you found a hat together. A dot by a letter means you’ve played it. Mix draws on the letters you’ve played, starting with m, s, and f.</p>
+    <p>Use the first sound of the example word, keeping quick sounds like p short. For extra sounds, listen for the pink part of the word. Tap the big letter for its sound alone. Mimi repeats the sound with an example. You can turn off spoken prompts and still hear every letter.</p></details>
+    </div>
+    <details id="humanPack">
+      <summary>Whole-word recordings</summary>
+      <p class="fine">Hear a person say the whole word. The slow version stretches the recording without lowering its pitch. Use headphones or speakers to preview your lesson.</p>
+      <div id="preview"></div>
+      <button type="button" id="getWords" class="pearl">Download voices</button>
+      <p class="fine" id="wordCount" role="status"></p>
+      <label class="voice"><input type="checkbox" id="computerBackup"> Allow device voice for missing words</label>
+      <p class="fine">The download uses Wikimedia Commons and Purple Computer’s A–Z clips on GitHub. It sends no progress or names.</p>
+      <details><summary>Recording credits</summary><div id="attribution" class="fine"></div></details>
+    </details>
+    <label class="voice"><input type="checkbox" id="voice" checked> Device narration for practice games</label>
+    <p class="fine" id="voiceInfo">Uses an English voice on this device. You can read the prompts aloud yourself.</p>
+    <details class="pack">
+      <summary>Optional A–Z voice clips</summary>
+      <p class="fine">Every sound works offline. For a second voice, download Purple Computer’s US English alphabet clips from GitHub. No names or progress are sent.</p>
+      <button type="button" id="voicePack" class="pearl">Download A–Z</button>
+      <p class="fine" id="packInfo" role="status"></p>
+    </details>
+    <div class="actions">
+      <button class="primary" id="go" type="button">Play</button>
+      <button class="pearl" id="printBtn" type="button">Print this game</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="listenSetup" aria-labelledby="welcome">
+  <div class="guide">
+    <button class="round pearl" id="closeListen" type="button" aria-label="Cancel"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="welcome">Mimi’s voice</h2>
+    <p>Maeve hears a real person say a word slowly, then at normal speed. You read the little prompts and she answers out loud.</p>
+    <div class="speed-demo" aria-hidden="true"></div>
+    <p id="setupStatus" role="status">Get the recordings once, or model the words yourself.</p>
+    <p class="fine">Whole words from Wikimedia Commons, plus synthetic A–Z clips from Purple Computer on GitHub. The slow version stretches each spoken word. No names or progress are sent.</p>
+    <div class="actions"><button type="button" class="primary" id="downloadStart">Get voices &amp; play</button>
+      <button type="button" class="pearl" id="playNow">Use my voice</button></div>
+  </div>
+</dialog>
+<div id="print" aria-hidden="true"></div>
+<script src="clips.js"></script>
+<script src="lessons.js"></script>
+<script src="phonemes.js"></script>
+<script src="alphabet-voice.js"></script>
+<script src="reading.js"></script>
+<script src="course.js"></script>
+<script src="recordings.js"></script>
+<script src="voicebank.js"></script>
+<script src="audio.js"></script>
+<script src="teach.js"></script>
+<script src="trip-scenes.js"></script>
+<script src="trips.js"></script>
+<script src="journey.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Local editor, OS and environment files
+.DS_Store
+._*
+.env
+.env.*
+.codex/
+.vscode/
+.idea/
+node_modules/
+*.log
+*.pem
+*.key
+
+# Optional downloaded speech and machine-local builds
+/assets/downloaded/
+/Maeve Offline.html
+/recordings/
+
+# Local Git handoff files
+/*.bundle
+/Publish maevephonics.command
